@@ -1,0 +1,306 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ishikawa A.K - Ferragens, Hidráulica e Elétrica</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0F4C81',
+                            darkblue: '#0B355A',
+                            orange: '#F26522',
+                            yellow: '#FFB800',
+                            gray: '#222222',
+                            lightbg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-brand-orange selection:text-white">
+
+    <!-- BARRA SUPERIOR DE CONTATO -->
+    <div class="bg-brand-darkblue text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span><i class="fa-solid fa-id-card text-brand-orange mr-1"></i> CNPJ: 42.845.624/0001-50</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-envelope text-brand-orange mr-1"></i> Ishikawaferragenshidraulicas@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="https://wa.me/5513982005426" target="_blank" class="hover:text-brand-yellow transition flex items-center gap-1 font-medium">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> (13) 98200-5426
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO / NAVEGAÇÃO -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+            <!-- LOGO / NOME -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="bg-brand-orange text-white p-2.5 rounded-lg font-black text-xl tracking-wider shadow">
+                    I.A.K
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl sm:text-2xl text-brand-blue leading-none">ISHIKAWA A.K</h1>
+                    <p class="text-xs text-slate-500 font-medium tracking-wide uppercase mt-0.5">Ferragens • Hidráulica • Elétrica</p>
+                </div>
+            </a>
+
+            <!-- NAVEGAÇÃO DESKTOP -->
+            <nav class="hidden md:flex items-center space-x-6 font-semibold text-slate-700">
+                <a href="#home" class="hover:text-brand-orange transition">Início</a>
+                <a href="#produtos" class="hover:text-brand-orange transition">Produtos</a>
+                <a href="#sobre" class="hover:text-brand-orange transition">Sobre Nós</a>
+                <a href="#contato" class="hover:text-brand-orange transition">Contato</a>
+            </nav>
+
+            <!-- BOTÃO ORÇAMENTO / CARRINHO -->
+            <button onclick="toggleCartModal()" class="relative bg-brand-blue hover:bg-brand-darkblue text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition flex items-center gap-2 shadow-sm">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="hidden sm:inline">Orçamento</span>
+                <span id="cart-count" class="bg-brand-orange text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION / BANNER PRINCIPAL -->
+    <section id="home" class="bg-gradient-to-r from-brand-blue to-brand-darkblue text-white py-12 lg:py-16 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl text-center md:text-left">
+                <span class="bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full inline-block mb-3">Qualidade e Variedade</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-4">Tudo para sua Obra, Reforma ou Reparo</h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-6">As melhores marcas em materiais elétricos, conexões hidráulicas e ferragens em geral. Atendimento rápido e orçamento fácil pelo WhatsApp!</p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#produtos" class="bg-brand-orange hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-boxes-stacked"></i> Ver Catálogo de Produtos
+                    </a>
+                    <a href="https://wa.me/5513982005426" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Falar com Atendente
+                    </a>
+                </div>
+            </div>
+            
+            <!-- DESTAQUES / RECURSOS -->
+            <div class="grid grid-cols-2 gap-4 w-full md:w-auto">
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-bolt text-brand-yellow text-3xl mb-2"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Elétrica</h3>
+                    <p class="text-xs text-slate-300 mt-1">Fios, disjuntores, lâmpadas e mais</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-droplet text-sky-400 text-3xl mb-2"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Hidráulica</h3>
+                    <p class="text-xs text-slate-300 mt-1">Tubos, conexões e registros</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-hammer text-amber-400 text-3xl mb-2"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Ferragens</h3>
+                    <p class="text-xs text-slate-300 mt-1">Parafusos, dobradiças e ferramentas</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 text-center">
+                    <i class="fa-solid fa-truck-fast text-emerald-400 text-3xl mb-2"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Atendimento</h3>
+                    <p class="text-xs text-slate-300 mt-1">Agilidade para sua região</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE PRODUOS -->
+    <section id="produtos" class="py-12 px-4 max-w-7xl mx-auto w-full flex-grow">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h2 class="text-3xl font-black text-brand-blue mb-2">Catálogo de Produtos</h2>
+            <p class="text-slate-600">Nossos principais itens com preços transparentes. Adicione ao seu orçamento e envie direto pelo WhatsApp!</p>
+        </div>
+
+        <!-- BARRA DE PESQUISA E FILTROS -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+            <!-- Busca -->
+            <div class="relative w-full md:w-96">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Buscar produto por nome..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
+            </div>
+
+            <!-- Filtros de Categoria -->
+            <div class="flex flex-wrap gap-2 w-full md:w-auto justify-center">
+                <button onclick="filterCategory('all')" class="category-btn active border border-brand-blue bg-brand-blue text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">Todos</button>
+                <button onclick="filterCategory('hidraulica')" class="category-btn border border-slate-300 hover:border-brand-blue text-slate-700 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">Hidráulica</button>
+                <button onclick="filterCategory('eletrica')" class="category-btn border border-slate-300 hover:border-brand-blue text-slate-700 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">Elétrica</button>
+                <button onclick="filterCategory('ferragens')" class="category-btn border border-slate-300 hover:border-brand-blue text-slate-700 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">Ferragens</button>
+                <button onclick="filterCategory('ferramentas')" class="category-btn border border-slate-300 hover:border-brand-blue text-slate-700 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">Ferramentas</button>
+            </div>
+        </div>
+
+        <!-- GRID DE PRODUOS -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Os produtos serão renderizados via JavaScript -->
+        </div>
+
+        <!-- AVISO DE NENHUM PRODUTO ENCONTRADO -->
+        <div id="no-products" class="hidden text-center py-12">
+            <i class="fa-solid fa-box-open text-5xl text-slate-300 mb-3"></i>
+            <p class="text-slate-600 font-medium">Nenhum produto encontrado com estes critérios.</p>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre" class="bg-white py-12 px-4 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="text-brand-orange font-bold uppercase text-xs tracking-wider">Tradição e Confiança</span>
+                <h2 class="text-3xl font-extrabold text-brand-blue mt-1 mb-4">Ishikawa A.K Ferragens</h2>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    Atuamos no mercado oferecendo soluções completas para construção civil, reformas e pequenas reparações residenciais. Nossa missão é entregar produtos de alta qualidade com um atendimento rápido, humano e eficiente.
+                </p>
+                <p class="text-slate-600 leading-relaxed mb-6">
+                    Seja você um profissional da área (eletricista, encanador, pedreiro) ou alguém realizando um reparo em casa, temos o material ideal para sua necessidade.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="border-l-4 border-brand-orange pl-3">
+                        <span class="font-extrabold text-xl text-slate-800 block">Atendimento</span>
+                        <span class="text-xs text-slate-500">Personalizado e ágil</span>
+                    </div>
+                    <div class="border-l-4 border-brand-blue pl-3">
+                        <span class="font-extrabold text-xl text-slate-800 block">Orçamentos</span>
+                        <span class="text-xs text-slate-500">Sem compromisso via Zap</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-lg font-bold text-brand-blue mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-brand-orange"></i> Dados da Empresa
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-700">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-building text-slate-400 mt-1"></i>
+                        <div>
+                            <strong class="block text-slate-900">Razão Social:</strong>
+                            Ishikawa A.K - Ferragens Hidráulica e Elétrica
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-id-card text-slate-400 mt-1"></i>
+                        <div>
+                            <strong class="block text-slate-900">CNPJ:</strong>
+                            42.845.624/0001-50
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-envelope text-slate-400 mt-1"></i>
+                        <div>
+                            <strong class="block text-slate-900">E-mail Oficial:</strong>
+                            <a href="mailto:Ishikawaferragenshidraulicas@gmail.com" class="text-brand-blue hover:underline">Ishikawaferragenshidraulicas@gmail.com</a>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-brands fa-whatsapp text-emerald-600 mt-1"></i>
+                        <div>
+                            <strong class="block text-slate-900">WhatsApp / Telefone:</strong>
+                            <a href="https://wa.me/5513982005426" target="_blank" class="text-emerald-600 font-semibold hover:underline">(13) 98200-5426</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / RODAPÉ -->
+    <footer id="contato" class="bg-brand-darkblue text-white pt-10 pb-6">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-slate-700 pb-8">
+            <div>
+                <h3 class="font-extrabold text-xl text-white mb-3">ISHIKAWA A.K</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">Sua loja de confiança para materiais hidráulicos, elétricos e ferragens em geral.</p>
+                <p class="text-xs text-slate-400">CNPJ: 42.845.624/0001-50</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-3 text-brand-yellow">Contato Rápido</h4>
+                <p class="text-slate-300 text-sm mb-2"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> (13) 98200-5426</p>
+                <p class="text-slate-300 text-sm mb-2"><i class="fa-solid fa-envelope text-brand-orange mr-2"></i> Ishikawaferragenshidraulicas@gmail.com</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-3 text-brand-yellow">Horário de Atendimento</h4>
+                <p class="text-slate-300 text-sm">Segunda a Sexta: 08:00 às 18:00</p>
+                <p class="text-slate-300 text-sm">Sábado: 08:00 às 13:00</p>
+                <a href="https://wa.me/5513982005426" target="_blank" class="inline-block mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition">
+                    <i class="fa-brands fa-whatsapp mr-1"></i> Fazer Pedido Direto
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+            <p>&copy; <span id="year"></span> Ishikawa A.K - Todos os direitos reservados. Feito para hospedagem no GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DO CARRINHO DE ORÇAMENTO -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <!-- Cabeçalho do Modal -->
+            <div class="bg-brand-blue text-white p-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-brand-yellow"></i> Seu Orçamento
+                </h3>
+                <button onclick="toggleCartModal()" class="text-white/80 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Produtos -->
+            <div id="cart-items" class="p-4 overflow-y-auto flex-grow divide-y divide-slate-100">
+                <!-- Itens serão adicionados aqui via JS -->
+            </div>
+
+            <!-- Rodapé do Modal com Totais -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-bold text-slate-700">Total Estimado:</span>
+                    <span id="cart-total" class="font-black text-2xl text-brand-blue">R$ 0,00</span>
+                </div>
+                <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-base">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Enviar Pedido no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DE FUNCIONALIDADES -->
+    <script>
+        // LISTA DE PRODUTOS (Sem fotos, organizados por ícones e categorias)
+        const products = [
+            // HIDRÁULICA
+            { id: 1, name: 'Tubo PVC Soldável 25mm (3/4") 6 Metros', category: 'hidraulica', price: 28.90, icon: 'fa-ruler-horizontal', unit: 'barra' },
+            { id: 2, name: 'Joelho 90° PVC Soldável 25mm', category: 'hidraulica', price: 1.50, icon: 'fa-turn-down', unit: 'un' },
+            { id: 3, name: 'Registro de Esfera PVC Soldável 25mm', category: 'hidraulica', price: 18.50, icon: 'fa-faucet text-sky-600', unit: 'un' },
+            { id: 4, name: 'Torneira para Tanque/Jardim ABS 1/2"', category: 'hidraulica', price: 14.90, icon: 'fa-faucet-drip', unit: 'un' },
+            { id: 5, name: 'Fita Veda Rosca 18mm x 10m', category: 'hidraulica', price: 4.50, icon: 'fa-tape', unit: 'un' },
+            { id: 6, name: 'Sifão Universal Sanfonado Branco', category: 'hidraulica', price: 12.00, icon: 'fa-water', unit: 'un' },
+            
+            // ELÉTRICA
+            { id: 7, name: 'Cabo Flexível 2,5mm² (Rolo 100 metros)', category: 'eletrica', price: 185.00, icon: 'fa-bolt text-amber-500', unit: 'rolo' },
+            { id: 8, name: 'Disjuntor Monopolar DIN 20A / 25A', category: 'eletrica', price: 16.90, icon: 'fa-toggle-on', unit: 'un' },
+            { id: 9, name: 'Lâmpada LED Bulbo 9W Bivolt (Branca)', category: 'eletrica', price: 7.90, icon: 'fa-lightbulb text-yellow-500', unit: 'un' },
+            { id: 10, name: 'Fita Isolante 19mm x 20m Antichama', category: 'eletrica', price: 8.50, icon: 'fa-tape', unit: 'un' },
+            { id: 11, name: 'Conjunto Tomada Dupla 10A 4x2 Completo', category: 'eletrica', price: 15.90, icon: 'fa-plug', unit: 'un' },
+            { id: 12, name: 'Chuveiro Elétrico Multitemperaturas 5500W', category: 'eletrica', price: 79.90, icon: 'fa-shower', unit: 'un' },
+
+            // FERRAGENS
+     
